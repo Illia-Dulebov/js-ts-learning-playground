@@ -1,0 +1,29 @@
+{
+  "name": "js-ts-learning-playground",
+  "version": "1.0.0",
+  "description": "This workspace supports a gradual transition from Flutter/Dart development into TypeScript and backend engineering.",
+  "main": "app.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "test": "npm run build && node dist/app.js",
+    "build": "tsc"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Illia-Dulebov/js-ts-learning-playground.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/Illia-Dulebov/js-ts-learning-playground/issues"
+  },
+  "homepage": "https://github.com/Illia-Dulebov/js-ts-learning-playground#readme",
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "typescript": "^7.0.2"
+  }
+}
