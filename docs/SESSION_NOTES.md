@@ -6,10 +6,11 @@ Use this file to preserve learning progress between agent chats.
 
 - Stage: 1 — Foundations
 - Block 1 — JavaScript fundamentals: complete
-- Block 2 — TypeScript: in progress
-- Covered: inference and annotations, unions, type aliases, interfaces, optional properties, and basic type narrowing
-- Next: Optional chaining and its result type
-- Status: Continue from the question at the end of this file
+- Block 2 — TypeScript: fundamentals covered; applying them to the task-manager project
+- Covered: inference and annotations, unions, type aliases, interfaces, optional properties, nullability, optional chaining, basic type narrowing, introductory generics, utility types, and class/access-modifier basics
+- Current topic: TypeScript compilation and Node.js execution
+- Next: Explain what `tsc` does and why the test script runs `dist/app.js`; then begin Node.js fundamentals
+- Status: The TypeScript task-manager conversion and its checks are reported working
 
 ## Completed exercises
 
@@ -135,6 +136,42 @@ Inside the guard, TypeScript narrows `upper` to `string`.
 
 They understood the general distinction between `null` and `undefined`: `null` can represent an intentional empty API value, while `undefined` commonly represents absence or lack of assignment. They chose `description: string | null` for an API contract where the property is always present and may be explicitly empty. This is a reasonable choice; the exact distinction should follow the API's actual contract rather than an assumed convention.
 
+## Progress since the previous checkpoint
+
+Optional chaining and nullability were completed before this session. The learner then practiced introductory generics:
+
+- A generic function such as `identity<T>(value: T): T` preserves the input type. TypeScript can infer `T` from arguments or accept an explicit type argument.
+- In `pair<T>(first: T, second: T): [T, T]`, different arguments can lead TypeScript to infer a union such as `string | number`; one type parameter does not necessarily mean one narrow concrete type.
+- For a generic function returning `T | undefined`, distinguish the inferred `T` from the full result type. For example, `last([42])` has `T = number` and a result type of `number | undefined`.
+- Generic constraints use `extends` to require capabilities. A non-generic signature is preferable when the generic parameter does not preserve a type relationship.
+- Generic interfaces such as `Box<T>` and `ApiResponse<T>` substitute the supplied type into their members. `ApiResponse<Task[]>` has `data: Task[]`; an empty array is still an array, not `undefined`.
+
+Utility types covered:
+
+- `Partial<T>` makes all properties optional, so `{}` is accepted by the resulting TypeScript type. An API can still reject an empty update at runtime; client-side TypeScript or Dart types do not enforce server rules for all callers.
+- `Pick<T, K>` includes all listed keys. For `Pick<Task, "id" | "title">`, both `id` and `title` are required.
+- `Omit<T, K>` removes the listed keys; `Omit<Task, "id">` retains the required `title` and `completed` properties.
+- `Readonly<T>` prevents reassignment through a readonly reference at compile time, but does not freeze the object at runtime. A mutable alias can still change the same object.
+- `Record<Keys, Value>` requires a property for each key in the key union, with values of the specified type. For `Record<"todo" | "done", number>`, both keys are required.
+
+Class basics covered:
+
+- Class fields, constructors, and public-by-default members.
+- `private` disallows access outside the class in TypeScript's type checking; JavaScript `#field` syntax provides runtime-private fields. `protected` permits access in the class and subclasses, but not from external code.
+- `readonly` prevents reassignment after initialization at compile time.
+- Constructor parameter properties such as `constructor(public readonly id: number)` declare and initialize fields. A plain constructor parameter does not create an instance field; this differs from Dart's `this.id` initializing formal.
+
+The learner answered the current intersection exercise correctly: `TaskReference = HasId & HasTitle` requires both `id: number` and `title: string`.
+
 ## Next step
 
-Optional chaining and nullability are complete for now. On return, continue from the last successful understanding rather than replaying completed content. JavaScript fundamentals and the in-memory task-manager exercise are complete.
+Before moving into Node.js fundamentals, ask the learner to explain the `test` script in `package.json`: what `tsc` does and why Node runs the compiled `dist/app.js` rather than `app.ts`.
+
+## Progress in the current session
+
+- Completed intersection types: `A & B` combines requirements; `A | B` represents alternatives. For a union, only properties guaranteed by every alternative are accessible before narrowing.
+- Practiced discriminated unions using shared properties with distinct literal values. A broad `string` discriminator does not identify a specific variant.
+- Compared string literal unions and enums: both help TypeScript check values at compile time; enums also create runtime values, and neither automatically validates external runtime data.
+- Converted the in-memory task manager to TypeScript. `Task[]` types the collection, lookup/completion methods return `Task | undefined`, and runtime assertions narrow the optional result before property access.
+- Set up TypeScript compilation and Node assertions. The learner reports `npm test` now works after Node type definitions were configured correctly.
+- The learner initially expected properties from either side of a union to be accessible without narrowing; clarified that a union only guarantees shared properties, and subsequent answers correctly applied discriminated-union narrowing.
