@@ -6,11 +6,12 @@ Use this file to preserve learning progress between agent chats.
 
 - Stage: 1 — Foundations
 - Block 1 — JavaScript fundamentals: complete
-- Block 2 — TypeScript: fundamentals covered; applying them to the task-manager project
+- Block 2 — TypeScript: core topics and practical reinforcement complete
+- Block 3 — Node.js and HTTP: not started
 - Covered: inference and annotations, unions, type aliases, interfaces, optional properties, nullability, optional chaining, basic type narrowing, introductory generics, utility types, and class/access-modifier basics
-- Current topic: TypeScript compilation and Node.js execution
-- Next: Explain what `tsc` does and why the test script runs `dist/app.js`; then begin Node.js fundamentals
-- Status: The TypeScript task-manager conversion and its checks are reported working
+- Current topic: Applying TypeScript to the task-manager project
+- Next: Introduce Node.js and HTTP concepts through the task-manager API
+- Status: TypeScript practical reinforcement is complete; the learner reports `npm test` compiling and passing
 
 ## Completed exercises
 
@@ -165,7 +166,7 @@ The learner answered the current intersection exercise correctly: `TaskReference
 
 ## Next step
 
-Before moving into Node.js fundamentals, ask the learner to explain the `test` script in `package.json`: what `tsc` does and why Node runs the compiled `dist/app.js` rather than `app.ts`.
+Move from the in-memory task manager to Node.js and HTTP. Keep the introduction project-centered: explain Node's role, HTTP methods/statuses, and the request/response lifecycle while adding a small task API. Do not introduce NestJS or a database until the basic HTTP exercise is understood.
 
 ## Progress in the current session
 
@@ -175,3 +176,7 @@ Before moving into Node.js fundamentals, ask the learner to explain the `test` s
 - Converted the in-memory task manager to TypeScript. `Task[]` types the collection, lookup/completion methods return `Task | undefined`, and runtime assertions narrow the optional result before property access.
 - Set up TypeScript compilation and Node assertions. The learner reports `npm test` now works after Node type definitions were configured correctly.
 - The learner initially expected properties from either side of a union to be accessible without narrowing; clarified that a union only guarantees shared properties, and subsequent answers correctly applied discriminated-union narrowing.
+- Completed the TypeScript build/runtime checkpoint: `tsc` checks and emits JavaScript; Node executes the output. The learner correctly reasoned that production generally compiles at build/deployment time and Node handles requests, rather than running the compiler per request.
+- The learner implemented `renameTask(id, newTitle)` with a discriminated `RenameResult` union. It returns success with copied task data, `not_found` for an unknown ID, or `invalid_title` for an empty/whitespace-only title or a title longer than 256 characters.
+- The learner practiced strict narrowing for the success variant and tested copy isolation, unknown IDs, whitespace-only titles, 257-character titles, and title trimming.
+- The TypeScript task-manager exercise and assertions compile and pass. The learner requested a project-centered path into Node/HTTP.
