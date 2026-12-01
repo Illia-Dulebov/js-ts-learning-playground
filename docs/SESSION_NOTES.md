@@ -164,6 +164,33 @@ Class basics covered:
 
 The learner answered the current intersection exercise correctly: `TaskReference = HasId & HasTitle` requires both `id: number` and `title: string`.
 
+## Progress since the previous checkpoint
+
+Optional chaining and nullability were completed before this session. The learner then practiced introductory generics:
+
+- A generic function such as `identity<T>(value: T): T` preserves the input type. TypeScript can infer `T` from arguments or accept an explicit type argument.
+- In `pair<T>(first: T, second: T): [T, T]`, different arguments can lead TypeScript to infer a union such as `string | number`; one type parameter does not necessarily mean one narrow concrete type.
+- For a generic function returning `T | undefined`, distinguish the inferred `T` from the full result type. For example, `last([42])` has `T = number` and a result type of `number | undefined`.
+- Generic constraints use `extends` to require capabilities. A non-generic signature is preferable when the generic parameter does not preserve a type relationship.
+- Generic interfaces such as `Box<T>` and `ApiResponse<T>` substitute the supplied type into their members. `ApiResponse<Task[]>` has `data: Task[]`; an empty array is still an array, not `undefined`.
+
+Utility types covered:
+
+- `Partial<T>` makes all properties optional, so `{}` is accepted by the resulting TypeScript type. An API can still reject an empty update at runtime; client-side TypeScript or Dart types do not enforce server rules for all callers.
+- `Pick<T, K>` includes all listed keys. For `Pick<Task, "id" | "title">`, both `id` and `title` are required.
+- `Omit<T, K>` removes the listed keys; `Omit<Task, "id">` retains the required `title` and `completed` properties.
+- `Readonly<T>` prevents reassignment through a readonly reference at compile time, but does not freeze the object at runtime. A mutable alias can still change the same object.
+- `Record<Keys, Value>` requires a property for each key in the key union, with values of the specified type. For `Record<"todo" | "done", number>`, both keys are required.
+
+Class basics covered:
+
+- Class fields, constructors, and public-by-default members.
+- `private` disallows access outside the class in TypeScript's type checking; JavaScript `#field` syntax provides runtime-private fields. `protected` permits access in the class and subclasses, but not from external code.
+- `readonly` prevents reassignment after initialization at compile time.
+- Constructor parameter properties such as `constructor(public readonly id: number)` declare and initialize fields. A plain constructor parameter does not create an instance field; this differs from Dart's `this.id` initializing formal.
+
+The learner answered the current intersection exercise correctly: `TaskReference = HasId & HasTitle` requires both `id: number` and `title: string`.
+
 ## Next step
 
 Move from the in-memory task manager to Node.js and HTTP. Keep the introduction project-centered: explain Node's role, HTTP methods/statuses, and the request/response lifecycle while adding a small task API. Do not introduce NestJS or a database until the basic HTTP exercise is understood.
