@@ -7,11 +7,11 @@ Use this file to preserve learning progress between agent chats.
 - Stage: 1 — Foundations
 - Block 1 — JavaScript fundamentals: complete
 - Block 2 — TypeScript: core topics and practical reinforcement complete
-- Block 3 — Node.js and HTTP: not started
+- Block 3 — Node.js and HTTP: in progress (introductory concepts)
 - Covered: inference and annotations, unions, type aliases, interfaces, optional properties, nullability, optional chaining, basic type narrowing, introductory generics, utility types, and class/access-modifier basics
-- Current topic: Applying TypeScript to the task-manager project
-- Next: Introduce Node.js and HTTP concepts through the task-manager API
-- Status: TypeScript practical reinforcement is complete; the learner reports `npm test` compiling and passing
+- Current topic: Node.js and HTTP fundamentals for the in-memory task API
+- Next: Add `TaskManager.getTasks()` returning task copies, then build a separate HTTP server entry point
+- Status: TypeScript practical reinforcement is complete; Node.js/HTTP concepts have been introduced. Learner wants to pause automated testing work for now; leave the existing assertion runner untouched.
 
 ## Completed exercises
 
@@ -193,7 +193,7 @@ The learner answered the current intersection exercise correctly: `TaskReference
 
 ## Next step
 
-Move from the in-memory task manager to Node.js and HTTP. Keep the introduction project-centered: explain Node's role, HTTP methods/statuses, and the request/response lifecycle while adding a small task API. Do not introduce NestJS or a database until the basic HTTP exercise is understood.
+Continue the Node.js/HTTP task API without adding automated tests for now. Add `TaskManager.getTasks(): Task[]` that returns copies, then implement the HTTP server in a separate entry point so the existing assertion runner remains untouched. Do not introduce NestJS or a database until the basic HTTP exercise is understood.
 
 ## Progress in the current session
 
@@ -207,3 +207,15 @@ Move from the in-memory task manager to Node.js and HTTP. Keep the introduction 
 - The learner implemented `renameTask(id, newTitle)` with a discriminated `RenameResult` union. It returns success with copied task data, `not_found` for an unknown ID, or `invalid_title` for an empty/whitespace-only title or a title longer than 256 characters.
 - The learner practiced strict narrowing for the success variant and tested copy isolation, unknown IDs, whitespace-only titles, 257-character titles, and title trimming.
 - The TypeScript task-manager exercise and assertions compile and pass. The learner requested a project-centered path into Node/HTTP.
+
+## Progress in the current session (2026-12-02)
+
+- Introduced Node.js as the server-side runtime and HTTP as the request/response protocol. Practiced REST methods and resource paths: `GET /tasks`, `GET /tasks/:id`, `POST /tasks`, `PATCH /tasks/:id`, and `DELETE /tasks/:id`.
+- Reviewed common statuses: `200` for successful retrieval (including an empty collection represented by `[]`), `201` for creation, `400` for malformed or invalid request data, and `404` for missing resources/routes. Discussed `204` as success with no response body, often suitable for deletion.
+- Chose explicit response envelopes such as `{ "tasks": [] }` and `{ "task": { ... } }`. A successful create response should include the new task, with `201 Created` and optionally a `Location` header.
+- Covered parsing path segments and separating `pathname` from query parameters. The learner correctly identified collection vs single-resource routes and the string nature of a path ID.
+- Explained that Node receives HTTP request bodies as streams, potentially split into chunks; combine all chunks and parse only after the `end` event. Parsing an incomplete JSON chunk throws, while complete but schema-invalid JSON should be rejected before domain actions.
+- Practiced treating parsed request data as `unknown`, narrowing it to a record, and validating that `title` is a string. The learner correctly distinguished valid JSON syntax from invalid domain input and ordered the `POST` flow: route match, read body, parse, validate, call domain method, send response.
+- Explained that a listening HTTP server keeps Node's event loop active, so it will not automatically exit after assertions finish. Keep the server entry point separate from `app.ts`, which is currently the assertion runner.
+- The learner wants to pause automated test-writing and test-flow changes for now. Preserve the existing runner unchanged; continue with the server and revisit testing later.
+- Current codebase note: `TaskManager` does not yet expose all tasks. Next exercise is to add `getTasks(): Task[]` that returns copies of task objects, without adding assertions. Then create a separate server entry point and proceed with the HTTP API.
