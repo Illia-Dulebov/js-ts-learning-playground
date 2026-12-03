@@ -62,6 +62,10 @@ export default class TaskManager {
         return this.#tasks.filter(task => task.completed).map(task => new Task(task.id, task.title, task.completed));
     }
 
+    getTasks(): Task[] {
+        return [...this.#tasks.map(task => new Task(task.id, task.title, task.completed))]
+    }
+
     getTasksCount(): number {
         return this.#tasks.length;
     }

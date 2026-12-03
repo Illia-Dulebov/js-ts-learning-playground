@@ -10,8 +10,8 @@ Use this file to preserve learning progress between agent chats.
 - Block 3 — Node.js and HTTP: in progress (introductory concepts)
 - Covered: inference and annotations, unions, type aliases, interfaces, optional properties, nullability, optional chaining, basic type narrowing, introductory generics, utility types, and class/access-modifier basics
 - Current topic: Node.js and HTTP fundamentals for the in-memory task API
-- Next: Add `TaskManager.getTasks()` returning task copies, then build a separate HTTP server entry point
-- Status: TypeScript practical reinforcement is complete; Node.js/HTTP concepts have been introduced. Learner wants to pause automated testing work for now; leave the existing assertion runner untouched.
+- Next: Continue the basic Node.js HTTP API from `GET /tasks`; the learner wants to pause automated testing work for now.
+- Status: TypeScript practical reinforcement is complete; Node.js/HTTP concepts have been introduced. Existing task-manager assertions are preserved in `task-manager-tests.ts`.
 
 ## Completed exercises
 
@@ -193,7 +193,7 @@ The learner answered the current intersection exercise correctly: `TaskReference
 
 ## Next step
 
-Continue the Node.js/HTTP task API without adding automated tests for now. Add `TaskManager.getTasks(): Task[]` that returns copies, then implement the HTTP server in a separate entry point so the existing assertion runner remains untouched. Do not introduce NestJS or a database until the basic HTTP exercise is understood.
+Continue the Node.js/HTTP task API without adding automated tests for now. `TaskManager.getTasks(): Task[]` now returns copied tasks, and `app.ts` serves `GET /tasks` with a JSON response and `404` for other requests. Do not introduce NestJS or a database until the basic HTTP exercise is understood.
 
 ## Progress in the current session
 
@@ -218,4 +218,12 @@ Continue the Node.js/HTTP task API without adding automated tests for now. Add `
 - Practiced treating parsed request data as `unknown`, narrowing it to a record, and validating that `title` is a string. The learner correctly distinguished valid JSON syntax from invalid domain input and ordered the `POST` flow: route match, read body, parse, validate, call domain method, send response.
 - Explained that a listening HTTP server keeps Node's event loop active, so it will not automatically exit after assertions finish. Keep the server entry point separate from `app.ts`, which is currently the assertion runner.
 - The learner wants to pause automated test-writing and test-flow changes for now. Preserve the existing runner unchanged; continue with the server and revisit testing later.
-- Current codebase note: `TaskManager` does not yet expose all tasks. Next exercise is to add `getTasks(): Task[]` that returns copies of task objects, without adding assertions. Then create a separate server entry point and proceed with the HTTP API.
+- At that checkpoint, `TaskManager` did not yet expose all tasks; the planned exercise was to add a copy-returning `getTasks()` method before creating the HTTP API.
+
+## Progress in the current session (2026-12-03)
+
+- Added `TaskManager.getTasks()` returning a new array of copied task objects.
+- Replaced the assertion runner in `app.ts` with a minimal Node HTTP server that handles exact `GET /tasks`, returns `{ tasks: [...] }` with status `200`, and returns `404` for other requests. The prior assertions were preserved in `task-manager-tests.ts`.
+- Built and manually verified the server: `GET /tasks` returns an empty task list, and the server stays active while listening.
+- Learner understands that one `TaskManager` instance is shared by requests through the request callback's closure, and that Node's event loop invokes the callback for incoming requests.
+- Next: Continue incrementally with the HTTP API. The learner is taking a break; do not begin the next lesson until they resume.
